@@ -1,0 +1,31 @@
+"""
+CODE PLAGIARISM AND SIMILARITY CHECKER
+
+## Problem Statement
+
+The increasing availability of digital programming resources has made code
+plagiarism and unauthorized code reuse major challenges in academic
+environments. Manual comparison of multiple source-code files is time-consuming
+and difficult, particularly when formatting, spacing, comments, or variable
+names have been modified.
+
+Traditional text-comparison techniques may also fail to detect meaningful
+similarities when source code contains small changes. Therefore, an efficient
+and systematic method is needed to identify and measure similarities between
+two source-code files.
+
+## Project Aim
+
+This project aims to develop a Python-based Code Plagiarism and Similarity
+Checker using the Winnowing Algorithm. The system will:
+
+1. Normalize the source code.
+2. Generate overlapping k-grams.
+3. Convert k-grams into hash values.
+4. Select representative fingerprints using sliding windows.
+5. Compare fingerprint sets using the Jaccard Similarity Coefficient.
+
+The system will calculate a similarity percentage and produce a comparison
+report. This report will help users identify source-code files that may contain
+copied or substantially similar content.
+"""

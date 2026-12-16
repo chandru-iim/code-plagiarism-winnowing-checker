@@ -1,0 +1,24 @@
+=======================================================
+       CODE SIMILARITY REPORT (WINNOWING ALGORITHM)
+=======================================================
+File 1                : student1.py
+File 2                : student2.py
+kdx-gram size (kdx)   : 5
+Window size (w)       : 4
+-------------------------------------------------------
+Cleaned lines (File 1): 7
+Cleaned lines (File 2): 7
+kdx-grams generated   : 182 vs 182
+Fingerprints (File 1) : 52
+Fingerprints (File 2) : 52
+Matching fingerprints : 52
+Similarity Score      : 100.0%
+Verdict               : HIGH SIMILARITY (Possible Plagiarism)
+-------------------------------------------------------
+Sample Matching Cleaned Lines:
+  1. def main():
+  2. first_number = int(input("Enter the first number: "))
+  3. second_number = int(input("Enter the second number: "))
+  4. total = first_number + second_number
+  5. print("Sum:", total)
+=======================================================

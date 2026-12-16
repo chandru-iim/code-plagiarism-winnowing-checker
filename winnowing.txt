@@ -1,0 +1,129 @@
+WHAT IS WINNOWING?
+
+Winnowing is a method for finding important patterns in text. It creates a
+short set of “fingerprints” that represent a document. Two documents can then
+be compared quickly by looking for matching fingerprints.
+
+The Winnowing process has three main steps:
+
+1. Create k-grams
+   Split the text into overlapping segments. A k-gram is a segment containing
+   k characters.
+
+2. Hash the k-grams
+   Convert every k-gram into a numerical hash.
+
+3. Choose representative hashes
+   Look at overlapping groups of hashes, called windows, and select the
+   smallest hash in each window. This selected hash is a fingerprint.
+
+These steps reduce the amount of data without removing all useful information
+about similarities between documents.
+
+
+HOW DOES WINNOWING WORK IN PYTHON?
+
+The following code demonstrates each step:
+
+import hashlib
+
+
+def winnowing(text, k, window_size):
+    def hash_kgram(kgram):
+        # Create a numerical hash for one k-gram.
+        digest = hashlib.md5(kgram.encode()).hexdigest()
+        return int(digest, 16)
+
+    # Step 1: Generate k-grams.
+    kgrams = [
+        text[i:i + k]
+        for i in range(len(text) - k + 1)
+    ]
+
+    # Step 2: Hash each k-gram.
+    hashes = [hash_kgram(kgram) for kgram in kgrams]
+
+    # Step 3: Select fingerprints using a sliding window.
+    fingerprints = []
+    for i in range(len(hashes) - window_size + 1):
+        window = hashes[i:i + window_size]
+        min_hash = min(window)
+
+        if not fingerprints or min_hash != fingerprints[-1]:
+            fingerprints.append(min_hash)
+
+    return fingerprints
+
+
+# Example usage
+text = "The quick brown fox jumps over the lazy dog."
+k = 5
+window_size = 4
+
+fingerprints = winnowing(text, k, window_size)
+print("Fingerprints:", fingerprints)
+
+
+BREAKING IT DOWN
+
+1. Create k-grams
+   A k-gram is a short, overlapping section of the text.
+
+   For example, if k = 4, the text "hello world" is divided into:
+   "hell", "ello", "llo ", "lo w", "o wo", " wor", "worl", and "orld".
+
+2. Hash the k-grams
+   Each k-gram is converted into a number using the MD5 hashing function.
+
+3. Select window fingerprints
+   Each window contains several hashes. The smallest hash in a window becomes
+   a fingerprint.
+
+
+EXAMPLE OUTPUT
+
+Running the example produces a list of numerical fingerprints, for example:
+
+Fingerprints: [129192886579128149672711384699669739660,
+39811701194107752409765331787776980794,
+26628661773932007250263651519864176274, ...]
+
+The exact fingerprint values depend on the text, k, window size, and hash
+function. These values represent selected parts of the text and make document
+comparison faster and more efficient.
+
+
+WHY IS WINNOWING USEFUL?
+
+Winnowing is useful in several practical areas:
+
+- Plagiarism detection: Find copied or similar passages in academic or online
+  material.
+- Code similarity analysis: Compare versions of code and identify duplicates
+  or small modifications.
+- Database deduplication: Identify duplicate entries while comparing only
+  compact fingerprints.
+
+
+PRACTICAL TIPS
+
+- Choose k and the window size carefully:
+  - Smaller k values capture finer details but create more fingerprints.
+  - Larger k values create longer text segments and may miss short matches.
+  - Smaller windows can be more sensitive to changes.
+  - Larger windows create fewer fingerprints but may miss local similarities.
+
+- Normalize the text:
+  Remove extra spaces, convert text to lowercase, and handle punctuation
+  consistently before creating k-grams.
+
+- Validate the hash function:
+  A good hash function distributes values evenly. Poor distribution can cause
+  too many similar hashes to cluster together.
+
+
+WRAPPING UP
+
+Winnowing converts a large amount of text into a small set of fingerprints.
+It is useful for detecting copied content, comparing code, finding duplicate
+database records, and analyzing other forms of text similarity.
